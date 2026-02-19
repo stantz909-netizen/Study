@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Ultimate Arcade</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0b0b0b; color: white; margin: 0; overflow: hidden; }
+        .sidebar { width: 220px; height: 100vh; background: #181818; position: fixed; border-right: 2px solid #3d5afe; display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
+        .main-content { margin-left: 220px; height: 100vh; background: #000; }
+        h2 { font-size: 1.2rem; color: #3d5afe; margin-bottom: 30px; }
+        button { width: 85%; padding: 15px; margin: 10px 0; border: none; border-radius: 8px; background: #222; color: #ccc; cursor: pointer; font-weight: bold; transition: 0.3s; text-align: left; }
+        button:hover { background: #3d5afe; color: white; transform: translateX(5px); }
+        iframe { width: 100%; height: 100%; border: none; }
+        .status { position: fixed; bottom: 10px; left: 10px; font-size: 10px; color: #555; width: 200px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🕹️ ARCADE V1</h2>
+        <button onclick="play('https://poki.com/en/g/subway-surfers')">🏃 Subway Surfers</button>
+        <button onclick="play('https://granny-game.github.io/')">👵 Granny</button>
+        <button onclick="play('https://1v1.lol/')">🔫 Fortnite (1v1.lol)</button>
+        <div class="status">Note: If a game is blank, your network might be blocking the source.</div>
+    </div>
+
+    <div class="main-content">
+        <iframe id="screen" src="https://poki.com/en/g/subway-surfers" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        function play(url) {
+            document.getElementById('screen').src = url;
+        }
+    </script>
+
+</body>
+</html>
